@@ -13,9 +13,6 @@
         "declarationDir": "dist",
         "outDir": "dist",
         "rootDir": "src",
-        "paths": {
-            "@miaoma-aiflow/plugin-core": ["../plugin-core/build/esm/index.d.ts"]
-        },
         "resolveJsonModule": true,
         "isolatedModules": true,
         "noEmit": false

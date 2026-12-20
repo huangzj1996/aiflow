@@ -1,4 +1,4 @@
-import { LLMNodeConfig, ValidationResult, WorkflowDefinition, WorkflowNode } from '../../types'
+import { LLMNodeConfig, ValidationResult } from '../../types'
 import { NodeValidator } from '../type'
 
 /**

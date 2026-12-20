@@ -14,22 +14,24 @@ import type { ChunkWithVector } from '../types'
  * Qdrant 存储测试
  *
  * 注意：这些测试需要 Qdrant 服务运行
- * 启动方式：docker compose -f docker/docker-compose.yml up -d miaoma-aiflow-qdrant
+ * 启动方式：docker compose -f docker/docker-compose.yml up -d aiflow-qdrant
  */
 describe('QdrantVectorStore', () => {
+    const testUrl = process.env.QDRANT_TEST_URL || 'http://127.0.0.1:6333'
     const TEST_COLLECTION = 'test_knowledge_chunks'
     const DIMENSIONS = 1024
     let store: QdrantVectorStore
 
     beforeAll(async () => {
         store = new QdrantVectorStore({
-            url: 'http://10.110.147.104:6333',
+            url: testUrl,
             collectionName: TEST_COLLECTION,
         })
 
         // 检查 Qdrant 是否可用
         const isHealthy = await store.healthCheck()
         if (!isHealthy) {
+            if (process.env.QDRANT_TEST_URL) throw new Error('Qdrant test service is unavailable')
             console.warn('Qdrant is not available, skipping integration tests')
         }
     })
@@ -47,7 +49,7 @@ describe('QdrantVectorStore', () => {
     describe('工厂函数', () => {
         it('应该能使用工厂函数创建实例', () => {
             const instance = createQdrantVectorStore({
-                url: 'http://10.110.147.104:6333',
+                url: testUrl,
                 collectionName: 'test',
             })
             expect(instance).toBeDefined()

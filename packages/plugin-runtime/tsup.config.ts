@@ -10,7 +10,7 @@ export default defineConfig([
         clean: true,
         sourcemap: true,
         minify: true,
-        external: ['@aiflow/ai-engine', '@aiflow/plugin-core'],
+        external: ['@aiflow-demo/ai-engine', '@aiflow/plugin-core'],
     },
     {
         entry: ['src/index.ts'],
@@ -21,6 +21,6 @@ export default defineConfig([
         clean: true,
         sourcemap: true,
         minify: true,
-        external: ['@aiflow/ai-engine', '@aiflow/plugin-core'],
+        external: ['@aiflow-demo/ai-engine', '@aiflow/plugin-core'],
     },
 ])

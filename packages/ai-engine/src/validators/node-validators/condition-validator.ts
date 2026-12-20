@@ -1,4 +1,4 @@
-import { ConditionNodeConfig, EndNodeConfig, ValidationResult, WorkflowDefinition, WorkflowNode } from '../../types'
+import { ConditionNodeConfig, ValidationResult } from '../../types'
 import { NodeValidator } from '../type'
 
 /**

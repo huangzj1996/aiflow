@@ -6,6 +6,8 @@
     "scripts": {
         "dev": "next dev",
         "build": "next build",
+        "db:generate": "prisma generate",
+        "typecheck": "next typegen && tsc --noEmit",
         "start": "next start",
         "lint": "eslint"
     },

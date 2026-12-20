@@ -58,7 +58,11 @@ export function TokensChart({ data, loading }: TokensChartProps) {
                     <XAxis dataKey="date" tickFormatter={formatDate} tickLine={false} axisLine={false} tickMargin={8} />
                     <YAxis tickLine={false} axisLine={false} tickMargin={8} width={50} tickFormatter={formatTokens} />
                     <ChartTooltip
-                        content={<ChartTooltipContent labelFormatter={(value: string) => new Date(value).toLocaleDateString('zh-CN')} />}
+                        content={
+                            <ChartTooltipContent
+                                labelFormatter={value => (typeof value === 'string' ? new Date(value).toLocaleDateString('zh-CN') : value)}
+                            />
+                        }
                     />
                     <Bar dataKey="tokens" fill="var(--chart-3)" radius={[4, 4, 0, 0]} maxBarSize={40} />
                 </BarChart>

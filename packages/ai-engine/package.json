@@ -11,7 +11,8 @@
     "scripts": {
         "build": "tsup",
         "clean": "rimraf build",
-        "typeCheck": "tsc --noEmit",
+        "typecheck": "tsc --noEmit",
+        "typeCheck": "pnpm run typecheck",
         "test": "vitest run",
         "test:watch": "vitest",
         "example": "tsx example/index.ts"

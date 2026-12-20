@@ -34,7 +34,7 @@
     },
     "license": "MIT",
     "devDependencies": {
-        "@miaoma-aiflow/plugin-core": "workspace:*",
+        "@aiflow/plugin-core": "workspace:*",
         "tsup": "^8.3.5",
         "typescript": "^5.0.0"
     }

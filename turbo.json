@@ -5,17 +5,25 @@
             "cache": false,
             "persistent": true
         },
+        "db:generate": {
+            "passThroughEnv": ["DATABASE_URL"],
+            "inputs": ["prisma/schema.prisma", "prisma.config.ts", "package.json"],
+            "outputs": ["generated/prisma/**", "app/generated/prisma/**"]
+        },
         "build": {
-            "dependsOn": ["^build"],
-            "outputs": []
+            "dependsOn": ["^build", "db:generate"],
+            "passThroughEnv": ["DATABASE_URL"],
+            "outputs": ["build/**", "dist/**", ".next/**", "!.next/cache/**"]
         },
         "dev": {
+            "dependsOn": ["^build", "db:generate"],
+            "passThroughEnv": ["DATABASE_URL", "JWT_SECRET", "QDRANT_URL", "PLUGIN_MARKET_SERVER_URL"],
             "cache": false,
             "persistent": true
         },
         "typecheck": {
-            "cache": false,
-            "persistent": true
+            "dependsOn": ["^build", "db:generate"],
+            "cache": false
         }
     },
     "ui": "tui",

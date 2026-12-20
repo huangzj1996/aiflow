@@ -4,7 +4,6 @@ import {
     ExecutionLogger,
     KnowledgeNodeConfig,
     NodeExecutionResult,
-    NodeKind,
     OutputVariableSchema,
     ValidationResult,
 } from '../../types'

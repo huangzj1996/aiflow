@@ -1,4 +1,4 @@
-import { KnowledgeNodeConfig, ValidationResult, WorkflowDefinition, WorkflowNode } from '../../types'
+import { KnowledgeNodeConfig, ValidationResult } from '../../types'
 import { NodeValidator } from '../type'
 
 /**

@@ -57,7 +57,11 @@ export function CallsChart({ data, loading }: CallsChartsProps) {
                     <YAxis tickLine={false} axisLine={false} tickMargin={8} width={40} />
 
                     <ChartTooltip
-                        content={<ChartTooltipContent labelFormatter={(value: string) => new Date(value).toLocaleDateString('zh-CN')} />}
+                        content={
+                            <ChartTooltipContent
+                                labelFormatter={value => (typeof value === 'string' ? new Date(value).toLocaleDateString('zh-CN') : value)}
+                            />
+                        }
                     />
                     <Area
                         type="monotone"
